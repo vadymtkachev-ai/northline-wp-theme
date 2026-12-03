@@ -23,7 +23,7 @@
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>"
            class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-           aria-label="<?php echo esc_attr(get_bloginfo( 'name' )); ?> home">
+           aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
         <span class="flex h-9 w-9 items-center justify-center rounded-md bg-navy text-white" aria-hidden="true">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M8 14h8"
@@ -34,16 +34,13 @@
         </a>
 
         <nav aria-label="Primary" class="hidden lg:block">
-            <ul class="flex items-center gap-8 text-sm font-medium text-muted">
-                <li><a class="hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline"
-                       href="#services">Services</a></li>
-                <li><a class="hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline"
-                       href="#why">Why Us</a></li>
-                <li><a class="hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline"
-                       href="#testimonials">Testimonials</a></li>
-                <li><a class="hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline"
-                       href="#contact">Contact</a></li>
-            </ul>
+			<?php wp_nav_menu( [
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => 'flex items-center gap-8 text-sm font-medium text-muted',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			] ); ?>
         </nav>
 
         <div class="flex items-center gap-3">
