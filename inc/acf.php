@@ -8,8 +8,8 @@ function northline_acf_init(): void {
 	}
 
 	acf_add_options_page( [
-		'page_title' => 'Theme Settings',
-		'menu_title' => 'Theme Settings',
+		'page_title' => __( 'Theme Settings', 'northline' ),
+		'menu_title' => __( 'Theme Settings', 'northline' ),
 		'menu_slug'  => 'theme-settings',
 		'capability' => 'manage_options',
 		'redirect'   => false,
