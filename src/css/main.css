@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-navy: #0B1F3A;
+    --color-navy-700: #13305A;
+    --color-navy-50: #EEF2F8;
+    --color-accent: #C2410C;
+    --color-accent-hover: #9A3412;
+    --color-accent-soft: #FFF1E8;
+    --color-ink: #1F2937;
+    --color-muted: #5B6675;
+
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Manrope', 'Inter', sans-serif;
+}
+
+@layer components {
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details[open] .icon-open {
+        display: none;
+    }
+
+    details:not([open]) .icon-close {
+        display: none;
+    }
+}
