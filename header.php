@@ -40,6 +40,7 @@
 				'menu_class'     => 'flex items-center gap-8 text-sm font-medium text-muted',
 				'depth'          => 1,
 				'fallback_cb'    => false,
+				'link_class' => 'hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline',
 			] ); ?>
         </nav>
 

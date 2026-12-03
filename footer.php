@@ -51,6 +51,7 @@
 					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
 					'depth'          => 1,
 					'fallback_cb'    => false,
+					'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
 				] ); ?>
             </nav>
 		<?php endif; ?>
@@ -65,6 +66,7 @@
 					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
 					'depth'          => 1,
 					'fallback_cb'    => false,
+					'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
 				] ); ?>
             </nav>
 		<?php endif; ?>
