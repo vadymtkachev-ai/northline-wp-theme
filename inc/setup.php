@@ -12,7 +12,8 @@ function northline_setup(): void {
 	add_theme_support( 'post-thumbnails' );
 
 	register_nav_menus( [
-		'primary' => esc_html__( 'Primary Menu', 'northline' ),
-		'footer'  => esc_html__( 'Footer Menu', 'northline' ),
+		'primary'         => esc_html__( 'Primary Menu', 'northline' ),
+		'footer_services' => esc_html__( 'Footer Menu Services', 'northline' ),
+		'footer_company'  => esc_html__( 'Footer Menu Company', 'northline' ),
 	] );
 }

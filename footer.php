@@ -41,34 +41,33 @@
             </ul>
         </div>
 
-        <nav aria-labelledby="footer-services">
-            <h2 id="footer-services" class="font-display text-sm font-bold uppercase tracking-wider text-white">
-                Services</h2>
-            <ul class="mt-4 flex flex-col gap-3 text-sm">
-                <li><a href="#services" class="hover:text-white focus:outline-none focus-visible:underline">Full
-                        Truckload</a></li>
-                <li><a href="#services" class="hover:text-white focus:outline-none focus-visible:underline">LTL
-                        Shipping</a></li>
-                <li><a href="#services"
-                       class="hover:text-white focus:outline-none focus-visible:underline">Refrigerated</a></li>
-                <li><a href="#services"
-                       class="hover:text-white focus:outline-none focus-visible:underline">Expedited</a></li>
-            </ul>
-        </nav>
+		<?php if ( has_nav_menu( 'footer_services' ) ) : ?>
+            <nav aria-labelledby="footer-services">
+                <h2 id="footer-services" class="font-display text-sm font-bold uppercase tracking-wider text-white">
+					<?php echo esc_html( wp_get_nav_menu_name( 'footer_services' ) ); ?></h2>
+				<?php wp_nav_menu( [
+					'theme_location' => 'footer_services',
+					'container'      => false,
+					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
+					'depth'          => 1,
+					'fallback_cb'    => false,
+				] ); ?>
+            </nav>
+		<?php endif; ?>
 
-        <nav aria-labelledby="footer-company">
-            <h2 id="footer-company" class="font-display text-sm font-bold uppercase tracking-wider text-white">
-                Company</h2>
-            <ul class="mt-4 flex flex-col gap-3 text-sm">
-                <li><a href="#why" class="hover:text-white focus:outline-none focus-visible:underline">About Us</a></li>
-                <li><a href="#" class="hover:text-white focus:outline-none focus-visible:underline">Careers &amp;
-                        Driving Jobs</a></li>
-                <li><a href="#" class="hover:text-white focus:outline-none focus-visible:underline">Shipper Portal</a>
-                </li>
-                <li><a href="#" class="hover:text-white focus:outline-none focus-visible:underline">Privacy Policy</a>
-                </li>
-            </ul>
-        </nav>
+		<?php if ( has_nav_menu( 'footer_company' ) ) : ?>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company" class="font-display text-sm font-bold uppercase tracking-wider text-white">
+					<?php echo esc_html( wp_get_nav_menu_name( 'footer_company' ) ); ?></h2>
+				<?php wp_nav_menu( [
+					'theme_location' => 'footer_company',
+					'container'      => false,
+					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
+					'depth'          => 1,
+					'fallback_cb'    => false,
+				] ); ?>
+            </nav>
+		<?php endif; ?>
 
         <div>
             <h2 class="font-display text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
