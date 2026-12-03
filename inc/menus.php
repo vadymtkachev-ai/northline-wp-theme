@@ -12,3 +12,6 @@ function northline_nav_menu_link_attributes( array $atts, WP_Post $menu_item, st
 
 	return $atts;
 }
+
+
+add_filter( 'nav_menu_item_id', '__return_empty_string' );

@@ -33,19 +33,21 @@
                         class="text-accent"> Freight</span></span>
         </a>
 
-        <nav aria-label="Primary" class="hidden lg:block">
-			<?php wp_nav_menu( [
-				'theme_location' => 'primary',
-				'container'      => false,
-				'menu_class'     => 'flex items-center gap-8 text-sm font-medium text-muted',
-				'depth'          => 1,
-				'fallback_cb'    => false,
-				'link_class' => 'hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline',
-			] ); ?>
-        </nav>
+		<?php if ( has_nav_menu( 'primary' ) ) : ?>
+            <nav aria-label="Primary" class="hidden lg:block">
+				<?php wp_nav_menu( [
+					'theme_location' => 'primary',
+					'container'      => false,
+					'menu_class'     => 'flex items-center gap-8 text-sm font-medium text-muted',
+					'depth'          => 1,
+					'fallback_cb'    => false,
+					'link_class'     => 'hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:underline',
+				] ); ?>
+            </nav>
+		<?php endif; ?>
 
         <div class="flex items-center gap-3">
-            <a href="#quote"
+            <a href="<?php echo esc_url( home_url( '/#quote' ) ); ?>"
                class="hidden rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:inline-flex">Get
                 a Quote</a>
 
@@ -63,19 +65,25 @@
                         <path d="M6 6l12 12M18 6 6 18"/>
                     </svg>
                 </summary>
-                <nav aria-label="Mobile"
-                     class="absolute right-0 mt-3 w-60 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
-                    <ul class="flex flex-col text-sm font-medium text-ink">
-                        <li><a class="block rounded-md px-3 py-2.5 hover:bg-navy-50" href="#services">Services</a></li>
-                        <li><a class="block rounded-md px-3 py-2.5 hover:bg-navy-50" href="#why">Why Us</a></li>
-                        <li><a class="block rounded-md px-3 py-2.5 hover:bg-navy-50"
-                               href="#testimonials">Testimonials</a></li>
-                        <li><a class="block rounded-md px-3 py-2.5 hover:bg-navy-50" href="#contact">Contact</a></li>
-                        <li class="pt-2"><a
-                                    class="block rounded-md bg-accent px-3 py-2.5 text-center font-semibold text-white hover:bg-accent-hover"
-                                    href="#quote">Get a Quote</a></li>
-                    </ul>
-                </nav>
+
+				<?php if ( has_nav_menu( 'primary' ) ) : ?>
+                    <nav aria-label="Mobile"
+                         class="absolute right-0 mt-3 w-60 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+
+						<?php wp_nav_menu( [
+							'theme_location' => 'primary',
+							'container'      => false,
+							'menu_class'     => 'flex flex-col text-sm font-medium text-ink',
+							'depth'          => 1,
+							'fallback_cb'    => false,
+							'link_class'     => 'block rounded-md px-3 py-2.5 hover:bg-navy-50',
+							'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s<li class="pt-2"><a
+                                        class="block rounded-md bg-accent px-3 py-2.5 text-center font-semibold text-white hover:bg-accent-hover"
+                                        href="' . esc_url( home_url( '/#quote' ) ) . '">Get a Quote</a></li></ul>',
+						] ); ?>
+
+                    </nav>
+				<?php endif; ?>
             </details>
         </div>
     </div>
