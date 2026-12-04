@@ -1,3 +1,8 @@
+<?php
+$company  = northline_option( 'company' );
+$contacts = northline_option( 'contacts' );
+$social   = northline_option( 'social' ); ?>
+
 </main>
 <!-- Footer -->
 <footer id="contact" class="bg-navy text-slate-300">
@@ -12,72 +17,79 @@
           </span>
                 <span class="font-display text-lg font-extrabold text-white">NorthLine<span class="text-orange-400"> Freight</span></span>
             </a>
-            <p class="text-sm">Reliable asset-based trucking across the lower 48 since 1999.</p>
-            <ul class="flex gap-3" aria-label="Social media">
-                <li><a href="#" aria-label="NorthLine Freight on LinkedIn"
-                       class="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/>
-                        </svg>
-                    </a></li>
-                <li><a href="#" aria-label="NorthLine Freight on Facebook"
-                       class="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.46A21 21 0 0 0 14.3 4.3c-2.25 0-3.8 1.37-3.8 3.9v2.3H8v3h2.5V21z"/>
-                        </svg>
-                    </a></li>
-                <li><a href="#" aria-label="NorthLine Freight on X"
-                       class="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.48 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/>
-                        </svg>
-                    </a></li>
-                <li><a href="#" aria-label="NorthLine Freight on YouTube"
-                       class="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.1V8.9L15.5 12z"/>
-                        </svg>
-                    </a></li>
-            </ul>
+            <?php if ( ! empty( $company['description'] ) ) : ?>
+                <p class="text-sm"><?php echo esc_html( $company['description'] ); ?></p>
+            <?php endif; ?>
+            <?php if ( ! empty( $social['links'] ) ) : ?>
+                <ul class="flex gap-3" aria-label="Social media">
+                    <?php foreach ( $social['links'] as $link ) : ?>
+                        <?php if ( empty( $link['show'] ) || empty( $link['url'] ) || empty( $link['network']['value'] ) ) {
+                            continue;
+                        } ?>
+                        <li>
+                            <a href="<?php echo esc_url( $link['url'] ); ?>"
+                               aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' on ' . $link['network']['label'] . ' (opens in a new tab)' ); ?>"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
+                                <?php get_template_part( 'template-parts/icons/' . $link['network']['value'] ); ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
         </div>
 
-		<?php if ( has_nav_menu( 'footer_services' ) ) : ?>
+        <?php if ( has_nav_menu( 'footer_services' ) ) : ?>
             <nav aria-labelledby="footer-services">
                 <h2 id="footer-services" class="font-display text-sm font-bold uppercase tracking-wider text-white">
-					<?php echo esc_html( wp_get_nav_menu_name( 'footer_services' ) ); ?></h2>
-				<?php wp_nav_menu( [
-					'theme_location' => 'footer_services',
-					'container'      => false,
-					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
-					'depth'          => 1,
-					'fallback_cb'    => false,
-					'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
-				] ); ?>
+                    <?php echo esc_html( wp_get_nav_menu_name( 'footer_services' ) ); ?></h2>
+                <?php wp_nav_menu( [
+                        'theme_location' => 'footer_services',
+                        'container'      => false,
+                        'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
+                        'depth'          => 1,
+                        'fallback_cb'    => false,
+                        'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
+                ] ); ?>
             </nav>
-		<?php endif; ?>
+        <?php endif; ?>
 
-		<?php if ( has_nav_menu( 'footer_company' ) ) : ?>
+        <?php if ( has_nav_menu( 'footer_company' ) ) : ?>
             <nav aria-labelledby="footer-company">
                 <h2 id="footer-company" class="font-display text-sm font-bold uppercase tracking-wider text-white">
-					<?php echo esc_html( wp_get_nav_menu_name( 'footer_company' ) ); ?></h2>
-				<?php wp_nav_menu( [
-					'theme_location' => 'footer_company',
-					'container'      => false,
-					'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
-					'depth'          => 1,
-					'fallback_cb'    => false,
-					'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
-				] ); ?>
+                    <?php echo esc_html( wp_get_nav_menu_name( 'footer_company' ) ); ?></h2>
+                <?php wp_nav_menu( [
+                        'theme_location' => 'footer_company',
+                        'container'      => false,
+                        'menu_class'     => 'mt-4 flex flex-col gap-3 text-sm',
+                        'depth'          => 1,
+                        'fallback_cb'    => false,
+                        'link_class'     => 'hover:text-white focus:outline-none focus-visible:underline',
+                ] ); ?>
             </nav>
-		<?php endif; ?>
+        <?php endif; ?>
 
         <div>
             <h2 class="font-display text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
             <address class="mt-4 flex flex-col gap-3 text-sm not-italic">
-                <span>1200 Lakeshore Logistics Pkwy<br/>Columbus, OH 43215</span>
-                <a href="tel:+18005550199" class="hover:text-white">(800) 555-0199</a>
-                <a href="mailto:quotes@northlinefreight.com" class="hover:text-white">quotes@northlinefreight.com</a>
-                <span>Dispatch open 24/7/365</span>
+                <?php if ( ! empty( $contacts['address'] ) ) : ?>
+                    <span><?php echo wp_kses( $contacts['address'], [ 'br' => [] ] ); ?></span>
+                <?php endif; ?>
+                <?php if ( ! empty( $contacts['phone'] ) ) : ?>
+                    <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]+/', '', $contacts['phone'] ) ); ?>"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="hover:text-white"><?php echo esc_html( $contacts['phone'] ); ?></a>
+                <?php endif; ?>
+                <?php if ( ! empty( $contacts['email'] ) ) : ?>
+                    <a href="<?php echo esc_url( 'mailto:' . antispambot( $contacts['email'] ) ); ?>" target="_blank"
+                       rel="noopener noreferrer"
+                       class="hover:text-white"><?php echo antispambot( $contacts['email'] ); ?></a>
+                <?php endif; ?>
+                <?php if ( ! empty( $contacts['hours'] ) ) : ?>
+                    <span><?php echo esc_html( $contacts['hours'] ); ?></span>
+                <?php endif; ?>
             </address>
         </div>
     </div>
@@ -85,7 +97,9 @@
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
             <p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( get_bloginfo( 'name' ) ); ?>, Inc.
                 All rights reserved.</p>
-            <p>USDOT 3847291 &middot; MC 994512</p>
+            <?php if ( ! empty( $company['legal_line'] ) ) : ?>
+                <p><?php echo esc_html( $company['legal_line'] ); ?></p>
+            <?php endif; ?>
         </div>
     </div>
 </footer>

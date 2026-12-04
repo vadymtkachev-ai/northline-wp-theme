@@ -20,15 +20,17 @@ function northline_acf_init(): void {
 
 
 function northline_option( string $group ): array {
-	if ( ! function_exists( 'get_field' ) ) {
+	if ( ! function_exists( 'get_fields' ) ) {
 		return [];
 	}
 
-	static $cache = [];
+	static $settings = null;
 
-	if ( ! isset( $cache[ $group ] ) ) {
-		$cache[ $group ] = get_field( $group, 'option' ) ?: [];
+	if ( null === $settings ) {
+		$settings = get_fields( 'option' ) ?: [];
 	}
 
-	return $cache[ $group ];
+	$value = $settings[ $group ] ?? [];
+
+	return is_array( $value ) ? $value : [];
 }

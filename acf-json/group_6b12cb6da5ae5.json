@@ -304,7 +304,7 @@
                                 "youtube": "YouTube"
                             },
                             "default_value": false,
-                            "return_format": "value",
+                            "return_format": "array",
                             "multiple": 0,
                             "allow_null": 0,
                             "allow_in_bindings": 1,
@@ -359,5 +359,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796397719
+    "modified": 1796402617
 }
