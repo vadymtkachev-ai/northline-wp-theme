@@ -14,5 +14,21 @@ function northline_acf_init(): void {
 		'capability' => 'manage_options',
 		'redirect'   => false,
 		'icon_url'   => 'dashicons-admin-generic',
+		'autoload'   => true,
 	] );
+}
+
+
+function northline_option( string $group ): array {
+	if ( ! function_exists( 'get_field' ) ) {
+		return [];
+	}
+
+	static $cache = [];
+
+	if ( ! isset( $cache[ $group ] ) ) {
+		$cache[ $group ] = get_field( $group, 'option' ) ?: [];
+	}
+
+	return $cache[ $group ];
 }
