@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/hero",
+  "title": "Hero",
+  "category": "theme",
+  "icon": "cover-image",
+  "description": "First screen with headline, buttons and image.",
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}

@@ -11,4 +11,37 @@ function northline_enqueue_scripts(): void {
 		get_template_directory_uri() . $css,
 		[],
 		filemtime( get_template_directory() . $css ) );
+
+	northline_enqueue_fonts();
+}
+
+
+add_action( 'enqueue_block_assets', 'northline_enqueue_editor_assets' );
+
+function northline_enqueue_editor_assets(): void {
+	// On the front end styles are already loaded via wp_enqueue_scripts
+	if ( ! is_admin() ) {
+		return;
+	}
+
+	$css = '/assets/css/main.css';
+
+	wp_enqueue_style(
+		'northline-editor',
+		get_template_directory_uri() . $css,
+		[],
+		filemtime( get_template_directory() . $css )
+	);
+
+	northline_enqueue_fonts();
+}
+
+
+function northline_enqueue_fonts(): void {
+	wp_enqueue_style(
+		'northline-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap',
+		[],
+		null
+	);
 }

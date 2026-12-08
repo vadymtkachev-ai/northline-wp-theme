@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' important;
 
 @theme {
     --color-navy: #0B1F3A;
@@ -26,4 +26,19 @@
     details:not([open]) .icon-close {
         display: none;
     }
+}
+
+.editor-styles-wrapper {
+    font-family: var(--font-sans), sans-serif !important;
+    color: var(--color-ink) !important;
+    line-height: 1.625;
+}
+
+.editor-styles-wrapper .wp-block[data-type^="northline/"] {
+    max-width: none;
+}
+
+.editor-styles-wrapper .wp-block[data-type^="northline/"] :where(ul, ol) {
+    margin: 0;
+    padding: 0;
 }

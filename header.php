@@ -6,10 +6,6 @@
     <meta name="description"
           content="NorthLine Freight is a US asset-based trucking carrier offering full truckload, LTL, refrigerated and expedited freight across 48 states."/>
     <meta name="theme-color" content="#0B1F3A"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
-          rel="stylesheet"/>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'font-sans text-ink antialiased leading-relaxed' ); ?>>

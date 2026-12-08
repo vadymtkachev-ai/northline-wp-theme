@@ -16,4 +16,6 @@ function northline_setup(): void {
 		'footer_services' => esc_html__( 'Footer Menu Services', 'northline' ),
 		'footer_company'  => esc_html__( 'Footer Menu Company', 'northline' ),
 	] );
+
+	add_theme_support( 'editor-styles' );
 }

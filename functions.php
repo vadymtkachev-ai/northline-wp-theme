@@ -9,3 +9,5 @@ require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/menus.php';
 
 require_once get_template_directory() . '/inc/acf.php';
+
+require_once get_template_directory() . '/inc/blocks.php';
