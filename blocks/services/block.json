@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/services",
+  "title": "Services",
+  "category": "theme",
+  "icon": "grid-view",
+  "description": "Services section with a heading and service cards.",
+  "keywords": [
+    "services",
+    "cards",
+    "northline"
+  ],
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}

@@ -38,7 +38,7 @@
     max-width: none;
 }
 
-.editor-styles-wrapper .wp-block[data-type^="northline/"] :where(ul, ol) {
+.editor-styles-wrapper .wp-block[data-type^="northline/"] :where(ul, ol, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
     margin: 0;
     padding: 0;
 }
