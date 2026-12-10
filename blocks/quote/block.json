@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/quote",
+  "title": "Quote Request",
+  "category": "theme",
+  "icon": "email-alt",
+  "description": "Shipping quote request section with a contact form.",
+  "keywords": [
+    "quote",
+    "request",
+    "form",
+    "contact",
+    "northline"
+  ],
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}
