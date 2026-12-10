@@ -42,3 +42,7 @@
     margin: 0;
     padding: 0;
 }
+
+.editor-styles-wrapper .wp-block[data-type^="northline/"] :where(ul, ol) {
+    list-style: none;
+}

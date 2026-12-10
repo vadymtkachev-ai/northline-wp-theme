@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/testimonials",
+  "title": "Testimonials",
+  "category": "theme",
+  "icon": "testimonial",
+  "description": "Customer reviews with ratings in three cards.",
+  "keywords": [
+    "testimonials",
+    "reviews",
+    "quotes",
+    "northline"
+  ],
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}
