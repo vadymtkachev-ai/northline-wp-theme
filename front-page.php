@@ -5,51 +5,7 @@
     the_content();
 endwhile; ?>
 
-    <!-- Why choose us -->
-    <section id="why" aria-labelledby="why-title" class="py-20 md:py-28">
-        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:gap-16 lg:px-8">
-            <div class="flex flex-col gap-4">
-                <p class="text-sm font-semibold uppercase tracking-wider text-accent">Why NorthLine</p>
-                <h2 id="why-title"
-                    class="font-display text-3xl font-extrabold tracking-tight text-navy text-balance sm:text-4xl">Built
-                    for shippers who can&apos;t afford surprises</h2>
-                <p class="text-muted text-pretty">We own our fleet and employ our drivers, so the people who promise
-                    your delivery are the same people who make it.</p>
-            </div>
 
-            <ul class="grid gap-10 sm:grid-cols-3 lg:col-span-2 lg:gap-8">
-                <li class="flex flex-col gap-3 border-t-2 border-accent pt-6">
-                    <svg class="h-7 w-7 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="m9 12 2 2 4-4"/>
-                    </svg>
-                    <h3 class="font-display text-lg font-bold text-navy">Safety-first fleet</h3>
-                    <p class="text-sm text-muted">Late-model trucks averaging under 3 years old, CSA scores well below
-                        national averages, and ELD-compliant from day one.</p>
-                </li>
-                <li class="flex flex-col gap-3 border-t-2 border-accent pt-6">
-                    <svg class="h-7 w-7 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="10" r="3"/>
-                        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>
-                    </svg>
-                    <h3 class="font-display text-lg font-bold text-navy">Live visibility</h3>
-                    <p class="text-sm text-muted">Track every load in real time through our shipper portal, with
-                        automatic ETA alerts and digital proof of delivery.</p>
-                </li>
-                <li class="flex flex-col gap-3 border-t-2 border-accent pt-6">
-                    <svg class="h-7 w-7 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>
-                    </svg>
-                    <h3 class="font-display text-lg font-bold text-navy">A dedicated rep</h3>
-                    <p class="text-sm text-muted">One named account manager who knows your lanes and docks &mdash; plus
-                        24/7/365 dispatch when plans change.</p>
-                </li>
-            </ul>
-        </div>
-    </section>
 
     <!-- Stats -->
     <section aria-label="Company at a glance" class="bg-navy text-white">

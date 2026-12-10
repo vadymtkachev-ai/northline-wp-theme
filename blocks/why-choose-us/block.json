@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/why-choose-us",
+  "title": "Why choose us",
+  "category": "theme",
+  "icon": "grid-view",
+  "description": "Why choose us section with a heading and cards.",
+  "keywords": [
+    "why choose",
+    "us",
+    "cards",
+    "northline"
+  ],
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}
