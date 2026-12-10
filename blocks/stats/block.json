@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "northline/stats",
+  "title": "Stats",
+  "category": "theme",
+  "icon": "chart-bar",
+  "description": "Key company numbers in a single row.",
+  "keywords": [
+    "stats",
+    "numbers",
+    "northline"
+  ],
+  "supports": {
+    "align": false,
+    "html": false
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}

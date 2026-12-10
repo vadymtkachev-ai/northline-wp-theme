@@ -5,34 +5,6 @@
     the_content();
 endwhile; ?>
 
-
-
-    <!-- Stats -->
-    <section aria-label="Company at a glance" class="bg-navy text-white">
-        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
-            <dl class="grid grid-cols-2 gap-y-10 text-center lg:grid-cols-4 lg:divide-x lg:divide-white/15">
-                <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-slate-300">Years in business</dt>
-                    <dd class="font-display text-4xl font-extrabold md:text-5xl">27<span
-                                class="text-orange-400">+</span></dd>
-                </div>
-                <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-slate-300">Company-owned trucks</dt>
-                    <dd class="font-display text-4xl font-extrabold md:text-5xl">850</dd>
-                </div>
-                <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-slate-300">States covered</dt>
-                    <dd class="font-display text-4xl font-extrabold md:text-5xl">48</dd>
-                </div>
-                <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-slate-300">On-time delivery</dt>
-                    <dd class="font-display text-4xl font-extrabold md:text-5xl">98.7<span
-                                class="text-orange-400">%</span></dd>
-                </div>
-            </dl>
-        </div>
-    </section>
-
     <!-- Testimonials -->
     <section id="testimonials" aria-labelledby="testimonials-title" class="py-20 md:py-28">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
