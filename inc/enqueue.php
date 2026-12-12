@@ -1,6 +1,4 @@
-<?php
-
-defined( 'ABSPATH' ) || exit;
+<?php defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', 'northline_enqueue_scripts' );
 
@@ -23,10 +21,7 @@ function northline_enqueue_scripts(): void {
 			'strategy'  => 'defer',
 		]
 	);
-
-	northline_enqueue_fonts();
 }
-
 
 add_action( 'enqueue_block_assets', 'northline_enqueue_editor_assets' );
 
@@ -44,16 +39,16 @@ function northline_enqueue_editor_assets(): void {
 		[],
 		filemtime( get_template_directory() . $css )
 	);
-
-	northline_enqueue_fonts();
 }
 
+add_action( 'wp_head', 'northline_preload_fonts', 1 );
+function northline_preload_fonts(): void {
+	$fonts = [ 'inter-latin-wght-normal.woff2', 'manrope-latin-wght-normal.woff2' ];
 
-function northline_enqueue_fonts(): void {
-	wp_enqueue_style(
-		'northline-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap',
-		[],
-		null
-	);
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_template_directory_uri() . '/assets/fonts/' . $font )
+		);
+	}
 }
