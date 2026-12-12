@@ -15,7 +15,8 @@ $caption_text      = get_field( 'image_caption_text' );
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div class="flex flex-col gap-6">
             <?php if ( ! empty( $badge ) ) : ?>
-                <p data-hero-item class="inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                <p data-hero-item
+                   class="inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
                     <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
                     <?php echo esc_html( $badge ); ?>
                 </p>
@@ -30,11 +31,11 @@ $caption_text      = get_field( 'image_caption_text' );
                 </h1>
             <?php endif; ?>
             <?php if ( ! empty( $text ) ) : ?>
-                <p data-hero-item  class="max-w-xl text-lg text-muted text-pretty">
+                <p data-hero-item class="max-w-xl text-lg text-muted text-pretty">
                     <?php echo esc_html( $text ); ?>
                 </p>
             <?php endif; ?>
-            <div data-hero-item  class="flex flex-col gap-3 sm:flex-row">
+            <div data-hero-item class="flex flex-col gap-3 sm:flex-row">
                 <?php if ( ! empty( $primary['url'] ) ) : ?>
                     <a href="<?php echo esc_url( $primary['url'] ); ?>"
                        class="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
@@ -59,7 +60,8 @@ $caption_text      = get_field( 'image_caption_text' );
                 <?php endif; ?>
             </div>
             <?php if ( ! empty( $highlights ) ) : ?>
-                <ul data-hero-item class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-muted" aria-label="Highlights">
+                <ul data-hero-item class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-muted"
+                    aria-label="Highlights">
                     <?php foreach ( $highlights as $item ) : ?>
                         <li class="flex items-center gap-2">
                             <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -79,6 +81,7 @@ $caption_text      = get_field( 'image_caption_text' );
             <?php if ( ! empty( $image['ID'] ) ) : ?>
                 <?php echo wp_get_attachment_image( $image['ID'], 'large', false, [
                         'class'         => 'relative aspect-[4/3] w-full rounded-2xl object-cover shadow-xl',
+                        'sizes'         => '(min-width: 1024px) 600px, 100vw',
                         'fetchpriority' => 'high',
                         'loading'       => 'eager',
                 ] ); ?>

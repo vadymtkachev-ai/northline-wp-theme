@@ -6,22 +6,14 @@ gsap.registerPlugin(ScrollTrigger);
 const mm = gsap.matchMedia();
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // 1. Hero intro: runs once on page load
-    const heroTl = gsap.timeline({defaults: {ease: 'power3.out'}});
-
-    heroTl
-        .from('[data-hero-item]', {
-            y: 60,
-            autoAlpha: 0,
-            duration: 1,
-            stagger: 0.12, // each next item starts 0.12s later
-        })
-        .from('[data-hero-image]', {
-            clipPath: 'inset(0 0 100% 0 round 1rem)', // image "unrolls" from top to bottom
-            scale: 1.08,
-            duration: 1.4,
-            ease: 'power4.out',
-        }, '-=0.9'); // start 0.9s before the previous tween ends
+    // 1. Hero image reveal (hero text is animated in CSS so it never hides the LCP element)
+    gsap.from('[data-hero-image]', {
+        clipPath: 'inset(0 0 100% 0 round 1rem)', // image "unrolls" from top to bottom
+        scale: 1.08,
+        duration: 1.4,
+        delay: 0.2,
+        ease: 'power4.out',
+    });
 
     // 2. Section headings and single elements
     gsap.utils.toArray('[data-reveal]').forEach((el) => {
@@ -48,46 +40,46 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     });
 
     // 4. Accent lines grow from left to right
-    gsap.utils.toArray( '[data-line]' ).forEach( ( line ) => {
-        gsap.from( line, {
+    gsap.utils.toArray('[data-line]').forEach((line) => {
+        gsap.from(line, {
             scaleX: 0,
             duration: 1.2,
             ease: 'power3.inOut',
-            scrollTrigger: { trigger: line, start: 'top 85%', once: true },
-        } );
-    } );
+            scrollTrigger: {trigger: line, start: 'top 85%', once: true},
+        });
+    });
 
     // 5. Counters: animate from 0 to the value in data-counter
-    gsap.utils.toArray( '[data-counter]' ).forEach( ( el ) => {
-        const raw      = el.dataset.counter;
-        const end      = parseFloat( raw );
-        const decimals = ( raw.split( '.' )[ 1 ] || '' ).length; // 98.7 -> 1 decimal
+    gsap.utils.toArray('[data-counter]').forEach((el) => {
+        const raw = el.dataset.counter;
+        const end = parseFloat(raw);
+        const decimals = (raw.split('.')[1] || '').length; // 98.7 -> 1 decimal
 
-        if ( Number.isNaN( end ) ) {
+        if (Number.isNaN(end)) {
             return; // not a number (e.g. "24/7") - leave as is
         }
 
-        const counter = { value: 0 };
+        const counter = {value: 0};
 
-        gsap.to( counter, {
+        gsap.to(counter, {
             value: end,
             duration: 2,
             ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+            scrollTrigger: {trigger: el, start: 'top 90%', once: true},
             onUpdate: () => {
-                el.textContent = counter.value.toFixed( decimals );
+                el.textContent = counter.value.toFixed(decimals);
             },
-        } );
-    } );
+        });
+    });
 
     // 6. Elements sliding in from the side: data-reveal-x="-1" (left) or "1" (right)
-    gsap.utils.toArray( '[data-reveal-x]' ).forEach( ( el ) => {
-        gsap.from( el, {
-            x: 80 * Number( el.dataset.revealX ),
+    gsap.utils.toArray('[data-reveal-x]').forEach((el) => {
+        gsap.from(el, {
+            x: 80 * Number(el.dataset.revealX),
             autoAlpha: 0,
             duration: 1.1,
             ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 80%', once: true },
-        } );
-    } );
+            scrollTrigger: {trigger: el, start: 'top 80%', once: true},
+        });
+    });
 });
