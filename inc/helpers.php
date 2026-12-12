@@ -10,3 +10,19 @@ function northline_initials( string $name, int $limit = 2 ): string {
 
 	return $initials;
 }
+
+function northline_array_filter_recursive( array $data ): array {
+	foreach ( $data as $key => $value ) {
+		if ( is_array( $value ) ) {
+			$value = northline_array_filter_recursive( $value );
+		}
+
+		if ( '' === $value || null === $value || [] === $value ) {
+			unset( $data[ $key ] );
+		} else {
+			$data[ $key ] = $value;
+		}
+	}
+
+	return $data;
+}

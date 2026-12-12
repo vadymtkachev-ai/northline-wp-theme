@@ -118,11 +118,11 @@
             "allow_in_bindings": false,
             "sub_fields": [
                 {
-                    "key": "field_6b12d130963ce",
-                    "label": "Address",
-                    "name": "address",
+                    "key": "field_6b1da9e64a0fe",
+                    "label": "Street Address",
+                    "name": "street",
                     "aria-label": "",
-                    "type": "textarea",
+                    "type": "text",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -134,9 +134,72 @@
                     "default_value": "",
                     "maxlength": "",
                     "allow_in_bindings": 0,
-                    "rows": 2,
-                    "placeholder": "",
-                    "new_lines": "br"
+                    "placeholder": "Street Address",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_6b1daa114a0ff",
+                    "label": "City",
+                    "name": "city",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "City",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_6b1daa244a100",
+                    "label": "State",
+                    "name": "state",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "State",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_6b1daa354a101",
+                    "label": "ZIP",
+                    "name": "zip",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "ZIP",
+                    "prepend": "",
+                    "append": ""
                 },
                 {
                     "key": "field_6b12d13e963cf",
@@ -444,5 +507,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797073451
+    "modified": 1797106354
 }

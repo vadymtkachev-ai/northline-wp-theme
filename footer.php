@@ -1,7 +1,9 @@
 <?php
-$company  = northline_option( 'company' );
-$contacts = northline_option( 'contacts' );
-$social   = northline_option( 'social' ); ?>
+$company   = northline_option( 'company' );
+$contacts  = northline_option( 'contacts' );
+$social    = northline_option( 'social' );
+$street    = $contacts['street'] ?? '';
+$city_line = trim( sprintf( '%s, %s %s', $contacts['city'] ?? '', $contacts['state'] ?? '', $contacts['zip'] ?? '' ), ' ,' ); ?>
 
 </main>
 <!-- Footer -->
@@ -73,8 +75,8 @@ $social   = northline_option( 'social' ); ?>
         <div>
             <h2 class="font-display text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
             <address class="mt-4 flex flex-col gap-3 text-sm not-italic">
-                <?php if ( ! empty( $contacts['address'] ) ) : ?>
-                    <span><?php echo wp_kses( $contacts['address'], [ 'br' => [] ] ); ?></span>
+                <?php if ( $street || $city_line ) : ?>
+                    <p><?php echo esc_html( $street ); ?><?php if ( $street && $city_line ) : ?><br><?php endif; ?><?php echo esc_html( $city_line ); ?></p>
                 <?php endif; ?>
                 <?php if ( ! empty( $contacts['phone'] ) ) : ?>
                     <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]+/', '', $contacts['phone'] ) ); ?>"

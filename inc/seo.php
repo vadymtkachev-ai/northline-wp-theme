@@ -85,3 +85,58 @@ function northline_seo_meta(): void {
 		printf( '<meta %s="%s" content="%s">' . "\n", $attr, esc_attr( $key ), esc_attr( $value ) );
 	}
 }
+
+
+add_action( 'wp_head', 'northline_schema', 2 );
+function northline_schema(): void {
+	if ( ! is_front_page() || northline_has_seo_plugin() ) {
+		return;
+	}
+
+	$company  = northline_option( 'company' );
+	$contacts = northline_option( 'contacts' );
+	$social   = northline_option( 'social' );
+
+	// Social profiles that are switched on
+	$same_as = [];
+	foreach ( $social['links'] ?? [] as $link ) {
+		$url = is_array( $link['url'] ?? '' ) ? ( $link['url']['url'] ?? '' ) : ( $link['url'] ?? '' );
+
+		if ( ! empty( $link['show'] ) && '' !== $url ) {
+			$same_as[] = $url;
+		}
+	}
+
+	$schema = [
+		'@context'    => 'https://schema.org',
+		'@type'       => 'LocalBusiness',
+		'@id'         => home_url( '/#organization' ),
+		'name'        => get_bloginfo( 'name' ),
+		'url'         => home_url( '/' ),
+		'description' => $company['description'] ?? '',
+		'telephone'   => $contacts['phone'] ?? '',
+		'email'       => $contacts['email'] ?? '',
+		'image'       => northline_og_image(),
+		'logo'        => get_site_icon_url( 512 ),
+		'address'     => [
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => $contacts['street'] ?? '',
+			'addressLocality' => $contacts['city'] ?? '',
+			'addressRegion'   => $contacts['state'] ?? '',
+			'postalCode'      => $contacts['zip'] ?? '',
+			'addressCountry'  => 'US',
+		],
+		'areaServed'  => [
+			'@type' => 'Country',
+			'name'  => 'United States',
+		],
+		'sameAs'      => $same_as,
+	];
+
+	$schema = northline_array_filter_recursive( $schema );
+
+	printf(
+		'<script type="application/ld+json">%s</script>' . "\n",
+		wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG )
+	);
+}
