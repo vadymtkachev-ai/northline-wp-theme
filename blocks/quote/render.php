@@ -5,9 +5,9 @@ $text     = get_field( 'text' );
 $points   = get_field( 'points' );
 $contacts = northline_option( 'contacts' ); ?>
 <!-- Quote form -->
-<section id="quote" aria-labelledby="quote-title" class="bg-navy-50 py-20 md:py-28">
+<section id="quote" aria-labelledby="quote-title" class="overflow-x-clip bg-navy-50 py-20 md:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
-        <div class="flex flex-col gap-5 lg:col-span-2">
+        <div data-reveal-x="-1" class="flex flex-col gap-5 lg:col-span-2">
             <?php if ( ! empty( $eyebrow ) ) : ?>
                 <p class="text-sm font-semibold uppercase tracking-wider text-accent"><?php echo esc_html( $eyebrow ); ?></p>
             <?php endif; ?>
@@ -41,7 +41,7 @@ $contacts = northline_option( 'contacts' ); ?>
             <?php endif; ?>
         </div>
 
-        <form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" class="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:col-span-3"
+        <form data-reveal-x="1" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" class="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:col-span-3"
               aria-describedby="form-note">
             <input type="hidden" name="action" value="northline_quote">
             <?php wp_nonce_field( 'northline_quote', 'nl_quote_nonce' ); ?>

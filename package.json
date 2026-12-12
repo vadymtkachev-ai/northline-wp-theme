@@ -4,8 +4,12 @@
   "private": true,
   "description": "",
   "scripts": {
-    "dev": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/main.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/main.css --minify"
+    "dev:css": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/main.css --watch",
+    "dev:js": "esbuild src/js/main.js --bundle --outfile=assets/js/main.js --sourcemap --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/main.css --minify",
+    "build:js": "esbuild src/js/main.js --bundle --outfile=assets/js/main.js --minify",
+    "dev": "run-p dev:*",
+    "build": "run-s build:*"
   },
   "repository": {
     "type": "git",
@@ -20,6 +24,11 @@
   "homepage": "https://github.com/vadymtkachev-ai/northline-wp-theme#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "npm-run-all2": "^9.1.0",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
   }
 }
