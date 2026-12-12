@@ -18,4 +18,6 @@ function northline_setup(): void {
 	] );
 
 	add_theme_support( 'editor-styles' );
+
+	add_post_type_support( 'page', 'excerpt' );
 }

@@ -3,8 +3,6 @@
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="description"
-          content="NorthLine Freight is a US asset-based trucking carrier offering full truckload, LTL, refrigerated and expedited freight across 48 states."/>
     <meta name="theme-color" content="#0B1F3A"/>
 	<?php wp_head(); ?>
 </head>
