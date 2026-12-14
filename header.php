@@ -13,7 +13,7 @@
     to main content</a>
 
 <!-- Header -->
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+<header class="sticky top-[var(--wp-admin--admin-bar--height,0px)] z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>"
            class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
