@@ -5,7 +5,17 @@ A custom block-based WordPress theme for **NorthLine Freight**, a fictional US t
 The design was prototyped with an AI UI generator (**v0 by Vercel**), then the theme was hand-coded from scratch: custom Gutenberg blocks, a secure quote form, technical SEO, performance tuning and scroll animations.
  
 ![NorthLine theme screenshot](screenshot.png)
- 
+
+## Live demo
+
+**[Open the live demo in WordPress Playground →](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/blueprint.json)**
+
+The demo runs a full WordPress install in your browser, no server involved. The first load takes 20–40 seconds while Playground installs WordPress, the theme and Secure Custom Fields, then builds the demo content from [`playground/blueprint.json`](playground/blueprint.json).
+
+- Log in at `/wp-admin/` with `admin` / `password` to see the blocks and Theme Settings in the editor.
+- Every visitor gets a fresh copy, changes are not saved.
+- Email is disabled in Playground, so the quote form only simulates sending.
+
 ## From AI prototype to production theme
  
 1. **Prototype.** The landing page layout was generated in v0 as static HTML + Tailwind CSS (kept in `design/index.html` for reference).
@@ -55,6 +65,7 @@ northline/
 ├── assets/              # Built CSS/JS, fonts, images
 ├── blocks/              # One folder per block: block.json + render.php
 ├── design/              # Original v0 prototype
+├── playground/          # WordPress Playground demo: blueprint, setup script, content
 ├── inc/
 │   ├── acf.php          # Theme Settings options page
 │   ├── blocks.php       # Block registration, allowed blocks
