@@ -1,0 +1,102 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "NorthLine theme demo",
+        "description": "Custom WordPress theme for a fictional US freight company.",
+        "author": "vadymtkachev-ai"
+    },
+    "landingPage": "/",
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "steps": [
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "wordpress.org/plugins",
+                "slug": "secure-custom-fields"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "installTheme",
+            "themeData": {
+                "resource": "git:directory",
+                "url": "https://github.com/vadymtkachev-ai/northline-wp-theme",
+                "ref": "main",
+                "refType": "branch"
+            },
+            "options": {
+                "activate": true,
+                "targetFolderName": "northline"
+            }
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/northline-demo"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/setup.php",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/setup.php"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/home.html",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/home.html"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/options.json",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/options.json"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/options-refs.json",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/options-refs.json"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/truck.webp",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/truck.webp"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/northline-social.jpg",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/northline-social.jpg"
+            }
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/northline-demo/northline-site-icon.png",
+            "data": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/vadymtkachev-ai/northline-wp-theme/main/playground/northline-site-icon.png"
+            }
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/northline-demo/setup.php';"
+        }
+    ]
+}
