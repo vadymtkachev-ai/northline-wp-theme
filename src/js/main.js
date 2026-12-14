@@ -83,3 +83,15 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         });
     });
 });
+
+// Links like /#services opened from inner pages: ScrollTrigger's load-time refresh
+// resets the native anchor jump, so jump again once that refresh has finished
+const hashId = decodeURIComponent(location.hash.slice(1));
+const hashTarget = hashId ? document.getElementById(hashId) : null;
+
+if (hashTarget) {
+    ScrollTrigger.addEventListener('refresh', function onFirstRefresh() {
+        ScrollTrigger.removeEventListener('refresh', onFirstRefresh); // only once
+        hashTarget.scrollIntoView({behavior: 'instant'}); // ignore scroll-smooth here
+    });
+}
